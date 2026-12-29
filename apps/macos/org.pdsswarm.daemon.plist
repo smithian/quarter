@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The pdsswarm daemon as a launchd user agent. Install with
+    cp apps/macos/org.pdsswarm.daemon.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/org.pdsswarm.daemon.plist
+  after replacing /usr/local/bin/pdsswarm with where the binary lives (pdsswarm-se
+  must sit next to it) and YOU in the log paths with your user name (launchd does not
+  expand ~), and creating the log directory:
+    mkdir -p ~/Library/Logs/pdsswarm A user agent runs in the login session, so the keychain and
+  the Secure Enclave are available to it.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>org.pdsswarm.daemon</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/pdsswarm</string>
+        <string>daemon</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>StandardOutPath</key>
+    <string>/Users/YOU/Library/Logs/pdsswarm/daemon.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/YOU/Library/Logs/pdsswarm/daemon.log</string>
+</dict>
+</plist>

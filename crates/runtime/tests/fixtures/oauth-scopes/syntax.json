@@ -1,0 +1,18 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/lib/syntax.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "is_scope_string_for": [
+    {"input": "prefix", "prefix": "prefix", "expected": true},
+    {"input": "prefix", "prefix": "differentResource", "expected": false},
+    {"input": "prefix:positional", "prefix": "prefix", "expected": true},
+    {"input": "differentResource:positional", "prefix": "prefix", "expected": false},
+    {"input": "prefix?param=value", "prefix": "prefix", "expected": true},
+    {"input": "prefix", "prefix": "prefi", "expected": false},
+    {"input": "prefix:pos", "prefix": "prefi", "expected": false},
+    {"input": "prefix?param=value", "prefix": "prefi", "expected": false},
+    {"input": "prefix", "prefix": "fix", "expected": false},
+    {"input": "prefix:pos", "prefix": "fix", "expected": false},
+    {"input": "prefix?param=value", "prefix": "fix", "expected": false},
+    {"input": "differentResource?param=value", "prefix": "prefix", "expected": false}
+  ]
+}

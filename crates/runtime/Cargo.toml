@@ -1,0 +1,49 @@
+[package]
+name = "pdsswarm-runtime"
+version = "0.4.0"
+edition.workspace = true
+license.workspace = true
+description = "pdsswarm cloud runtime: a single-account, bucket-backed, lease-gated ATproto PDS"
+
+[features]
+# In-process runtimes for tests (`testkit`): the runtime's own tests and the device's.
+testkit = []
+
+[dependencies]
+argon2 = "0.5"
+async-trait = "0.1.92"
+axum = { version = "0.8.9", features = ["ws", "macros"] }
+base64 = "0.23"
+bytes = "1.12.2"
+data-encoding = "2.11.1"
+futures = "0.3.34"
+hickory-resolver = "0.26.4"
+hmac = "0.12"
+hpke = { version = "0.15.3", default-features = false, features = ["getrandom", "alloc", "x25519", "chacha"] }
+ipld-core = "0.4"
+libc = "0.2.191"
+object_store = { version = "0.14.3", features = ["aws"] }
+p256 = { version = "0.13", features = ["ecdsa", "sha256"] }
+pdsswarm-core = { path = "../core" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_bytes = "0.11"
+serde_ipld_dagcbor = "0.7"
+serde_json = "1.0.157"
+sha2 = "0.10"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["full"] }
+url = "2.5.9"
+webauthn-rs = "=0.6.3"
+zeroize = "1.9.2"
+
+[dev-dependencies]
+pdsswarm-runtime = { path = ".", features = ["testkit"] }
+async-trait = "0.1.92"
+futures = "0.3.34"
+object_store = { version = "0.14.3", features = ["aws"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+tokio = { version = "1.54.2", features = ["full", "test-util"] }
+tokio-tungstenite = "0.29"
+webauthn-authenticator-rs = { version = "=0.6.3", features = ["softpasskey"] }

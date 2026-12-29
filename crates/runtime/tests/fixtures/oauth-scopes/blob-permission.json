@@ -1,0 +1,40 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes/blob-permission.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "parse": [
+    {"resource": "blob", "input": "blob:image/png", "valid": true, "fields": {"accept": ["image/png"]}},
+    {"resource": "blob", "input": "blob?accept=image/png&accept=image/jpeg", "valid": true, "fields": {"accept": ["image/png", "image/jpeg"]}},
+    {"resource": "blob", "input": "blob", "valid": false},
+    {"resource": "blob", "input": "invalid", "valid": false},
+    {"resource": "blob", "input": "scope", "valid": false},
+    {"resource": "blob", "input": "blob:invalid", "valid": false},
+    {"resource": "blob", "input": "blob?accept=invalid-mime", "valid": false},
+    {"resource": "blob", "input": "blob?accept=invalid", "valid": false},
+    {"resource": "blob", "input": "blob:*/**", "valid": false},
+    {"resource": "blob", "input": "blob:*/png", "valid": false}
+  ],
+  "needed": [
+    {"resource": "blob", "match": {"mime": "image/png"}, "scope": "blob:image/png"},
+    {"resource": "blob", "match": {"mime": "application/json"}, "scope": "blob:application/json"}
+  ],
+  "allows": [
+    {"class": "BlobPermission", "scopes": ["blob:image/png"], "resource": "blob", "match": {"mime": "image/png"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob:*/*"], "resource": "blob", "match": {"mime": "image/jpeg"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob:*/*"], "resource": "blob", "match": {"mime": "application/json"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob:image/*"], "resource": "blob", "match": {"mime": "image/gif"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob:image/png"], "resource": "blob", "match": {"mime": "image/jpeg"}, "expected": false},
+    {"class": "BlobPermission", "scopes": ["blob?accept=image/png&accept=image/jpeg"], "resource": "blob", "match": {"mime": "image/png"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob?accept=image/png&accept=image/jpeg"], "resource": "blob", "match": {"mime": "image/jpeg"}, "expected": true},
+    {"class": "BlobPermission", "scopes": ["blob?accept=image/png&accept=image/jpeg"], "resource": "blob", "match": {"mime": "image/gif"}, "expected": false}
+  ],
+  "format": [
+    {"resource": "blob", "fields": {"accept": ["image/png", "image/jpeg"]}, "canonical": "blob?accept=image/jpeg&accept=image/png"},
+    {"resource": "blob", "fields": {"accept": ["*/*", "image/*"]}, "canonical": "blob:*/*"},
+    {"resource": "blob", "fields": {"accept": ["*/*", "image/png"]}, "canonical": "blob:*/*"},
+    {"resource": "blob", "fields": {"accept": ["image/*", "image/png"]}, "canonical": "blob:image/*"},
+    {"resource": "blob", "fields": {"accept": ["image/png"]}, "canonical": "blob:image/png"},
+    {"resource": "blob", "fields": {"accept": ["image/*"]}, "canonical": "blob:image/*"},
+    {"resource": "blob", "fields": {"accept": ["*/*"]}, "canonical": "blob:*/*"},
+    {"resource": "blob", "fields": {"accept": ["image/png", "image/jpeg"]}, "canonical": "blob?accept=image/jpeg&accept=image/png"}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "did": "did:plc:ewvi7nxzyoun6zhxrhs64oiz",
+  "verificationMethods": {
+    "atproto": "did:key:zQ3shXjHeiBuRCKmM36cuYnm7YEMzhGnCmCyW92sRJ9pribSF"
+  },
+  "rotationKeys": [
+    "did:key:zDnaedvvAsDE6H3BDdBejpx9ve2Tz95cymyCAKF66JbyMh1Lt",
+    "did:key:zQ3shhCGUqDKjStzuDxPkTxN6ujddP4RkEKJJouJGRRkaLGbg"
+  ],
+  "alsoKnownAs": [
+    "https://example.com/not-a-handle",
+    "at://alice.example.com"
+  ],
+  "services": {
+    "atproto_pds": {
+      "type": "AtprotoPersonalDataServer",
+      "endpoint": "https://pds.example.com"
+    }
+  }
+}

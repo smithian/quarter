@@ -1,0 +1,31 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes/identity-permission.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "parse": [
+    {"resource": "identity", "input": "identity:handle", "valid": true, "fields": {"attr": "handle"}},
+    {"resource": "identity", "input": "identity:*", "valid": true, "fields": {"attr": "*"}},
+    {"resource": "identity", "input": "invalid", "valid": false},
+    {"resource": "identity", "input": "identity:invalid", "valid": false},
+    {"resource": "identity", "input": "identity:*?action=*", "valid": false},
+    {"resource": "identity", "input": "identity:*?action=manage", "valid": false},
+    {"resource": "identity", "input": "identity:*?action=submit", "valid": false},
+    {"resource": "identity", "input": "invalid", "valid": false},
+    {"resource": "identity", "input": "identity:invalid", "valid": false},
+    {"resource": "identity", "input": "identity:handle?action=invalid", "valid": false},
+    {"resource": "identity", "input": "identity?attribute=invalid&action=invalid", "valid": false}
+  ],
+  "needed": [
+    {"resource": "identity", "match": {"attr": "handle"}, "scope": "identity:handle"},
+    {"resource": "identity", "match": {"attr": "*"}, "scope": "identity:*"}
+  ],
+  "allows": [
+    {"class": "IdentityPermission", "scopes": ["identity:handle"], "resource": "identity", "match": {"attr": "handle"}, "expected": true},
+    {"class": "IdentityPermission", "scopes": ["identity:handle"], "resource": "identity", "match": {"attr": "*"}, "expected": false},
+    {"class": "IdentityPermission", "scopes": ["identity:*"], "resource": "identity", "match": {"attr": "*"}, "expected": true},
+    {"class": "IdentityPermission", "scopes": ["identity:*"], "resource": "identity", "match": {"attr": "handle"}, "expected": true}
+  ],
+  "format": [
+    {"resource": "identity", "fields": {"attr": "handle"}, "canonical": "identity:handle"},
+    {"resource": "identity", "fields": {"attr": "*"}, "canonical": "identity:*"}
+  ]
+}

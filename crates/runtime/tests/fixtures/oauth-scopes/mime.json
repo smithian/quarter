@@ -1,0 +1,53 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/lib/mime.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "is_accept": [
+    {"input": "image/png", "expected": true},
+    {"input": "application/json", "expected": true},
+    {"input": "text/html", "expected": true},
+    {"input": "image/*", "expected": true},
+    {"input": "*/*", "expected": true},
+    {"input": "image//png", "expected": false},
+    {"input": "/png", "expected": false},
+    {"input": "image/", "expected": false},
+    {"input": "image/**", "expected": false},
+    {"input": "*/png", "expected": false},
+    {"input": "*", "expected": false},
+    {"input": "image/png/extra", "expected": false}
+  ],
+  "is_mime": [
+    {"input": "image/png", "expected": true},
+    {"input": "application/json", "expected": true},
+    {"input": "image/*", "expected": false},
+    {"input": "*/*", "expected": false},
+    {"input": "image/png/extra", "expected": false},
+    {"input": "*/mime", "expected": false},
+    {"input": "/png", "expected": false},
+    {"input": "image/", "expected": false},
+    {"input": "image", "expected": false},
+    {"input": "image/ png", "expected": false},
+    {"input": "image//png", "expected": false}
+  ],
+  "accept": [
+    {"accept": "image/png", "mime": "image/png", "expected": true},
+    {"accept": "image/*", "mime": "image/jpeg", "expected": true},
+    {"accept": "image/*", "mime": "image/gif", "expected": true},
+    {"accept": "image/png", "mime": "image/jpeg", "expected": false},
+    {"accept": "image/*", "mime": "text/html", "expected": false},
+    {"accept": "*/*", "mime": "application/json", "expected": true},
+    {"accept": "image/png", "mime": "*/mime", "expected": false},
+    {"accept": "image/png", "mime": "image", "expected": false},
+    {"accept": "image/*", "mime": "image//png", "expected": false},
+    {"accept": "image/*", "mime": "image/ png", "expected": false},
+    {"accept": "*/*", "mime": "image/", "expected": false},
+    {"accept": "*/*", "mime": "/mime", "expected": false}
+  ],
+  "accept_any": [
+    {"accepts": ["image/png", "application/json"], "mime": "image/png", "expected": true},
+    {"accepts": ["image/png", "application/json"], "mime": "application/json", "expected": true},
+    {"accepts": ["image/png", "application/json"], "mime": "text/html", "expected": false},
+    {"accepts": [], "mime": "image/png", "expected": false},
+    {"accepts": ["image/*"], "mime": "image/jpeg", "expected": true},
+    {"accepts": ["image/*"], "mime": "text/html", "expected": false}
+  ]
+}

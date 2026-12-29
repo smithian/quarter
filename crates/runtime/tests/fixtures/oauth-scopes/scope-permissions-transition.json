@@ -1,0 +1,40 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scope-permissions-transition.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "allows": [
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "email", "action": "manage"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "repo", "action": "read"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "repo", "action": "manage"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "status", "action": "read"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:email", "account:repo"], "resource": "account", "match": {"attr": "status", "action": "manage"}, "expected": false},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "blob", "match": {"mime": "foo/bar"}, "expected": true},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "create"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "delete"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "update"}, "expected": true},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "space", "match": {"spaceType": "com.example.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "space", "match": {"spaceType": "com.example.forum", "authority": "did:plc:abc", "skey": "default", "action": "read_self"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "space", "match": {"spaceType": "com.example.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.example.thread"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "space", "match": {"spaceType": "com.example.forum", "authority": "did:plc:abc", "skey": "default", "manage": "update"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["space:com.example.forum?authority=did:plc:abc&action=read"], "resource": "space", "match": {"spaceType": "com.example.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.post"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.foo"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "*"}, "expected": true},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.message.send"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.conversation.get"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.post"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.foo"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "*"}, "expected": false},
+
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.message.send"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.conversation.get"}, "expected": false},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.post"}, "expected": true},
+    {"class": "ScopePermissionsTransition", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.foo"}, "expected": true}
+  ]
+}

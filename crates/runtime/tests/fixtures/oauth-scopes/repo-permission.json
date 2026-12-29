@@ -1,0 +1,62 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes/repo-permission.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "parse": [
+    {"resource": "repo", "input": "repo:com.example.foo", "valid": true, "fields": {"collection": ["com.example.foo"], "action": ["create", "update", "delete"]}},
+    {"resource": "repo", "input": "repo:com.example.foo?action=create&action=update", "valid": true, "fields": {"collection": ["com.example.foo"], "action": ["create", "update"]}},
+    {"resource": "repo", "input": "repo:com.example.foo", "valid": true, "fields": {"collection": ["com.example.foo"], "action": ["create", "update", "delete"]}},
+    {"resource": "repo", "input": "repo:*?action=create", "valid": true, "fields": {"collection": ["*"], "action": ["create"]}},
+    {"resource": "repo", "input": "repo:*", "valid": true, "fields": {"collection": ["*"], "action": ["create", "update", "delete"]}},
+    {"resource": "repo", "input": "repo:foo bar", "valid": false},
+    {"resource": "repo", "input": "repo:.foo", "valid": false},
+    {"resource": "repo", "input": "repo:bar.", "valid": false},
+    {"resource": "repo", "input": "repo:com.example.foo?action=invalid", "valid": false},
+    {"resource": "repo", "input": "invalid", "valid": false},
+    {"resource": "repo", "input": "scope", "valid": false},
+    {"resource": "repo", "input": "repo:*?action=*", "valid": false},
+    {"resource": "repo", "input": "invalid", "valid": false},
+    {"resource": "repo", "input": "repo:invalid", "valid": false},
+    {"resource": "repo", "input": "repo:com.example.foo?action=invalid", "valid": false},
+    {"resource": "repo", "input": "repo?collection=invalid&action=invalid", "valid": false},
+    {"resource": "repo", "input": "repo:com.example.foo", "valid": true, "canonical": "repo:com.example.foo"},
+    {"resource": "repo", "input": "repo:com.example.foo?action=create", "valid": true, "canonical": "repo:com.example.foo?action=create"},
+    {"resource": "repo", "input": "repo:com.example.foo?action=create&action=update", "valid": true, "canonical": "repo:com.example.foo?action=create&action=update"},
+    {"resource": "repo", "input": "repo:*?action=create&action=update&action=delete", "valid": true, "canonical": "repo:*"},
+    {"resource": "repo", "input": "repo:com.example.foo?action=create&action=update&action=delete", "valid": true, "canonical": "repo:com.example.foo"},
+    {"resource": "repo", "input": "repo:*?action=create", "valid": true, "canonical": "repo:*?action=create"},
+    {"resource": "repo", "input": "repo:*?action=update", "valid": true, "canonical": "repo:*?action=update"},
+    {"resource": "repo", "input": "repo?collection=*&action=update", "valid": true, "canonical": "repo:*?action=update"},
+    {"resource": "repo", "input": "repo?collection=*&collection=com.example.foo&action=update", "valid": true, "canonical": "repo:*?action=update"},
+    {"resource": "repo", "input": "repo?collection=*", "valid": true, "canonical": "repo:*"},
+    {"resource": "repo", "input": "repo?collection=*&action=create&action=update&action=delete", "valid": true, "canonical": "repo:*"},
+    {"resource": "repo", "input": "repo?collection=*&collection=com.example.foo", "valid": true, "canonical": "repo:*"},
+    {"resource": "repo", "input": "repo?action=create&collection=com.example.foo", "valid": true, "canonical": "repo:com.example.foo?action=create"},
+    {"resource": "repo", "input": "repo?collection=com.example.foo&action=create&action=update&action=delete", "valid": true, "canonical": "repo:com.example.foo"},
+    {"resource": "repo", "input": "repo?action=create&collection=com.example.foo&collection=com.example.bar", "valid": true, "canonical": "repo?collection=com.example.bar&collection=com.example.foo&action=create"}
+  ],
+  "needed": [
+    {"resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "scope": "repo:com.example.foo?action=create"},
+    {"resource": "repo", "match": {"collection": "*", "action": "create"}, "scope": "repo:*?action=create"},
+    {"resource": "repo", "match": {"collection": "invalid", "action": "create"}, "scope": "repo:invalid?action=create"}
+  ],
+  "allows": [
+    {"class": "RepoPermission", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"action": "create", "collection": "any.collection"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"action": "update", "collection": "any.collection"}, "expected": false},
+    {"class": "RepoPermission", "scopes": ["repo:*"], "resource": "repo", "match": {"action": "create", "collection": "any.collection"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:*"], "resource": "repo", "match": {"action": "update", "collection": "any.collection"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:*"], "resource": "repo", "match": {"action": "delete", "collection": "any.collection"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"action": "create", "collection": "com.example.foo"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"action": "update", "collection": "com.example.foo"}, "expected": false},
+    {"class": "RepoPermission", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"action": "create", "collection": "com.example.bar"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"action": "delete", "collection": "com.example.bar"}, "expected": false},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo?action=create&action=update"], "resource": "repo", "match": {"action": "create", "collection": "com.example.foo"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo?action=create&action=update"], "resource": "repo", "match": {"action": "update", "collection": "com.example.foo"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo?action=create&action=update"], "resource": "repo", "match": {"action": "delete", "collection": "com.example.foo"}, "expected": false},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo"], "resource": "repo", "match": {"action": "create", "collection": "com.example.foo"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo"], "resource": "repo", "match": {"action": "update", "collection": "com.example.foo"}, "expected": true},
+    {"class": "RepoPermission", "scopes": ["repo:com.example.foo"], "resource": "repo", "match": {"action": "delete", "collection": "com.example.foo"}, "expected": true}
+  ],
+  "format": [
+    {"resource": "repo", "fields": {"collection": ["com.example.foo"], "action": ["create", "update"]}, "canonical": "repo:com.example.foo?action=create&action=update"}
+  ]
+}

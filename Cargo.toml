@@ -1,0 +1,28 @@
+[workspace]
+members = ["crates/*"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[profile.release]
+# A wrapped counter (a seq, an epoch) must fail, never wrap (decided 2026-12-25).
+overflow-checks = true
+
+# Debug builds compile the curve and hash crates optimised, so the property tests' signature
+# checks stay within their time budget. Release builds are unaffected.
+[profile.dev.package.p256]
+opt-level = 3
+[profile.dev.package.k256]
+opt-level = 3
+[profile.dev.package.ecdsa]
+opt-level = 3
+[profile.dev.package.elliptic-curve]
+opt-level = 3
+[profile.dev.package.primeorder]
+opt-level = 3
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+[profile.dev.package.sha2]
+opt-level = 3

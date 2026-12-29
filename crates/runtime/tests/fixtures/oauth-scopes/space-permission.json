@@ -1,0 +1,81 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes/space-permission.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "parse": [
+    {"resource": "space", "input": "space:com.atmoboards.forum", "valid": true, "fields": {"spaceType": "com.atmoboards.forum", "authority": "self", "skey": "*", "collection": null, "action": ["read", "create", "update", "delete"], "manage": null}},
+    {"resource": "space", "input": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&collection=com.atmoboards.thread&action=create&action=update&manage=update&manage=delete", "valid": true, "fields": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "collection": ["com.atmoboards.thread"], "action": ["create", "update"], "manage": ["update", "delete"]}},
+    {"resource": "space", "input": "repo:com.atmoboards.forum", "valid": false},
+    {"resource": "space", "input": "space", "valid": false},
+    {"resource": "space", "input": "space:invalid", "valid": false},
+    {"resource": "space", "input": "space?type=com.atmoboards.forum", "valid": false},
+    {"resource": "space", "input": "space:*?authority=not-a-did", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?action=bogus", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?manage=bogus", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?collection=not_an_nsid", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?skey=", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?skey=..", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum?skey=a%2Fb", "valid": false},
+    {"resource": "space", "input": "space:com.atmoboards.forum", "valid": true, "canonical": "space:com.atmoboards.forum"},
+    {"resource": "space", "input": "space?spaceType=com.atmoboards.forum", "valid": true, "canonical": "space:com.atmoboards.forum"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?authority=self&skey=*", "valid": true, "canonical": "space:com.atmoboards.forum"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?action=delete&action=update&action=create&action=read", "valid": true, "canonical": "space:com.atmoboards.forum"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?action=delete&action=read_self", "valid": true, "canonical": "space:com.atmoboards.forum?action=read_self&action=delete"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?manage=delete&manage=update", "valid": true, "canonical": "space:com.atmoboards.forum?manage=update&manage=delete"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?collection=com.atmoboards.thread&collection=com.atmoboards.reply&collection=com.atmoboards.thread", "valid": true, "canonical": "space:com.atmoboards.forum?collection=com.atmoboards.reply&collection=com.atmoboards.thread"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?collection=com.atmoboards.thread&collection=*", "valid": true, "canonical": "space:com.atmoboards.forum?collection=*"},
+    {"resource": "space", "input": "space:*?authority=*", "valid": true, "canonical": "space:*?authority=*"},
+    {"resource": "space", "input": "space?action=create&collection=com.atmoboards.thread&skey=default&authority=did:plc:abc&spaceType=com.atmoboards.forum", "valid": true, "canonical": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&collection=com.atmoboards.thread&action=create"},
+    {"resource": "space", "input": "space:com.atmoboards.forum?action=read&manage=update", "valid": true, "canonical": "space:com.atmoboards.forum?action=read&manage=update"}
+  ],
+  "needed": [
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "scope": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&action=read"},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "scope": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&collection=com.atmoboards.thread&action=create"},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "manage": "update"}, "scope": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&action=read_self&manage=update"},
+    {"resource": "space", "match": {"spaceType": "*", "authority": "*", "skey": "*", "action": "read_self"}, "scope": "space:*?authority=*&action=read_self"}
+  ],
+  "needed_roundtrip": [
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read_self"}},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "delete", "collection": "*"}},
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "manage": "delete"}}
+  ],
+  "allows": [
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=create"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=read&collection=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&collection=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&collection=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "delete", "collection": "*"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&collection=com.atmoboards.thread"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "delete", "collection": "*"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&collection=com.atmoboards.thread"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&collection=com.atmoboards.thread"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.reply"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&manage=update"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "manage": "update"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&manage=update"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "manage": "delete"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "manage": "update"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=read"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read_self"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=read_self"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read_self"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=read_self"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*&action=read_self&collection=com.atmoboards.thread"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read_self"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:*?authority=*"], "resource": "space", "match": {"spaceType": "com.example.group", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*"], "resource": "space", "match": {"spaceType": "com.example.group", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=did:plc:abc&skey=default"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=did:plc:abc&skey=default"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:other", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=did:plc:abc&skey=default"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "other", "action": "read"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum?authority=*"], "resource": "space", "match": {"spaceType": "*", "authority": "*", "skey": "*", "action": "read_self"}, "expected": false},
+    {"class": "SpacePermission", "scopes": ["space:*?authority=*"], "resource": "space", "match": {"spaceType": "*", "authority": "*", "skey": "*", "action": "read_self"}, "expected": true},
+    {"class": "SpacePermission", "scopes": ["space:com.atmoboards.forum"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": false}
+  ],
+  "format": [
+    {"resource": "space", "fields": {"authority": "did:plc:abc", "spaceType": "com.atmoboards.forum", "skey": "default", "collection": ["com.atmoboards.thread"], "action": ["create"], "manage": null}, "canonical": "space:com.atmoboards.forum?authority=did:plc:abc&skey=default&collection=com.atmoboards.thread&action=create"}
+  ],
+  "resolve_authority": [
+    {"input": "space:com.atmoboards.forum?action=read", "did": "did:plc:abc", "canonical": "space:com.atmoboards.forum?authority=did:plc:abc&action=read", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+    {"input": "space:com.atmoboards.forum?authority=*", "did": "did:plc:abc", "unchanged": true}
+  ],
+  "default_collections": [
+    {"input": "space:com.atmoboards.forum?authority=*", "collections": ["com.atmoboards.thread", "com.atmoboards.reply"], "canonical": "space:com.atmoboards.forum?authority=*&collection=com.atmoboards.reply&collection=com.atmoboards.thread", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:abc", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": true},
+    {"input": "space:com.atmoboards.forum?authority=*&collection=com.atmoboards.thread", "collections": ["com.atmoboards.reply"], "unchanged": true},
+    {"input": "space:com.atmoboards.forum?authority=*", "collections": [], "unchanged": true}
+  ]
+}

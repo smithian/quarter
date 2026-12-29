@@ -1,0 +1,59 @@
+[package]
+name = "pdsswarm-device"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "pdsswarm device: vault, replica store, runtime client, follower, lease driver, daemon"
+
+[features]
+# Test hooks (store fault injection) for this crate's own tests and for dependents'.
+testkit = []
+
+[dependencies]
+argon2 = "0.5"
+async-trait = "0.1.92"
+aws-credential-types = "1.4.0"
+aws-sigv4 = "=1.7.2"
+aws-smithy-runtime-api = "1.23.1"
+base64 = "0.23"
+bip39 = { version = "=3.0.0", default-features = false, features = ["std", "zeroize"] }
+data-encoding = "2.11.1"
+flate2 = "=1.1.11"
+futures = "0.3.34"
+hickory-resolver = "0.26.4"
+hmac = "0.12"
+hpke = { version = "=0.15.3", default-features = false, features = ["getrandom", "alloc", "x25519", "chacha"] }
+ipld-core = "0.4"
+p256 = { version = "0.13", features = ["arithmetic"] }
+pdsswarm-core = { path = "../core" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+reqwest = { version = "0.13.5", features = ["json", "query", "stream"] }
+rusqlite = { version = "=0.44.0", features = ["bundled"] }
+semver = "1.0.28"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.10"
+tar = "=0.4.47"
+thiserror = "2.0.21"
+tokio = { version = "1.54.2", features = ["full"] }
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
+toml = "1"
+unicode-normalization = "0.1.26"
+url = "2.5.9"
+zeroize = "1.9.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+security-framework = "=3.7.0"
+
+[dev-dependencies]
+axum = { version = "0.8.9", features = ["ws", "macros"] }
+pdsswarm-device = { path = ".", features = ["testkit"] }
+p256 = { version = "0.13", features = ["ecdsa", "sha256"] }
+object_store = { version = "0.14.3", features = ["aws"] }
+pdsswarm-runtime = { path = "../runtime", features = ["testkit"] }
+proptest = "1"
+tokio = { version = "1.54.2", features = ["full", "test-util"] }
+
+tempfile = "3.22.0"
+webauthn-authenticator-rs = { version = "=0.6.3", features = ["softpasskey"] }
+webauthn-rs = "=0.6.3"

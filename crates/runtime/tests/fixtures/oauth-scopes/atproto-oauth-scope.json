@@ -1,0 +1,26 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/atproto-oauth-scope.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "list_space_permissions": [
+    {
+      "test": "listSpacePermissions > lists space scopes and the space permissions of included sets",
+      "scopes": ["atproto", "repo:com.example.post", "space:*?authority=did:plc:abc123", "include:com.example.forum.basePermissions"],
+      "sets": {
+        "com.example.forum.basePermissions": {
+          "type": "permission-set",
+          "permissions": [
+            {"type": "permission", "resource": "space", "spaceType": "com.example.forum.space", "authority": "*"},
+            {"type": "permission", "resource": "repo", "collection": ["com.example.forum.post"]}
+          ]
+        }
+      },
+      "expected": ["space:*?authority=did:plc:abc123", "space:com.example.forum.space?authority=*"]
+    },
+    {
+      "test": "listSpacePermissions > skips included sets that are not provided",
+      "scopes": ["include:com.example.forum.basePermissions"],
+      "sets": null,
+      "expected": []
+    }
+  ]
+}

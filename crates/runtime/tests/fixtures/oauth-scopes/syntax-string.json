@@ -1,0 +1,17 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/lib/syntax-string.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "syntax": [
+    {"input": "my-res", "prefix": "my-res", "positional": null},
+    {"input": "my-res:my-pos", "prefix": "my-res", "positional": "my-pos"},
+    {"input": "my-res:", "prefix": "my-res", "positional": ""},
+    {"input": "my-res:foo?x=value&y=value-y", "prefix": "my-res", "positional": "foo", "params": {"x": ["value"], "y": ["value-y"]}},
+    {"input": "my-res?x=value&y=value-y", "prefix": "my-res", "positional": null, "params": {"x": ["value"], "y": ["value-y"]}},
+    {"input": "my-res?x=foo&x=bar&x=baz", "prefix": "my-res", "positional": null, "params": {"x": ["foo", "bar", "baz"]}},
+    {"input": "rpc:foo.bar?aud=did:foo:bar?lxm=bar.baz", "prefix": "rpc", "positional": "foo.bar", "params": {"aud": ["did:foo:bar?lxm=bar.baz"]}},
+    {"input": "my-res:pos?x=value", "params": {"x": ["value"]}},
+    {"input": "my-res:my%20pos", "positional": "my pos"},
+    {"input": "my-res?x=my%20value", "params": {"x": ["my value"]}},
+    {"input": "my-res:my:pos", "positional": "my:pos"}
+  ]
+}

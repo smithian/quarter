@@ -1,0 +1,17 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes-set.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "allows": [
+    {"class": "ScopesSet", "scopes": ["repo:com.example.foo"], "resource": "repo", "match": {"action": "create", "collection": "com.example.foo"}, "expected": true},
+    {"class": "ScopesSet", "scopes": ["repo:com.example.foo"], "resource": "repo", "match": {"action": "create", "collection": "com.example.bar"}, "expected": false},
+    {"class": "ScopesSet", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"action": "delete", "collection": "com.example.foo"}, "expected": false},
+    {"class": "ScopesSet", "scopes": ["repo:not-a-valid-nsid"], "resource": "repo", "match": {"action": "create", "collection": "not-a-valid-nsid"}, "expected": false},
+    {"class": "ScopesSet", "scopes": ["space:com.example.group?authority=did:plc:abc&skey=default&collection=com.example.event"], "resource": "space", "match": {"spaceType": "com.example.group", "authority": "did:plc:abc", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "ScopesSet", "scopes": ["space:com.example.group?authority=did:plc:abc&skey=default&collection=com.example.event"], "resource": "space", "match": {"spaceType": "com.example.group", "authority": "did:plc:other", "skey": "default", "action": "read"}, "expected": false}
+  ],
+  "skipped": [
+    {"test": "ScopesSet > should initialize with an empty set", "reason": "JS Set mechanics (size of empty set); no scope semantics"},
+    {"test": "ScopesSet > should add scopes correctly", "reason": "JS Set add/has mechanics; no scope semantics"},
+    {"test": "ScopesSet > should remove scopes correctly", "reason": "JS Set delete/has mechanics; no scope semantics"}
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scope-permissions.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "allows": [
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "email", "action": "manage"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "repo", "action": "read"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "repo", "action": "manage"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "status", "action": "read"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["account:email"], "resource": "account", "match": {"attr": "status", "action": "manage"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:email"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:email"], "resource": "account", "match": {"attr": "email", "action": "manage"}, "expected": false},
+
+    {"class": "ScopePermissions", "scopes": ["blob:*/*"], "resource": "blob", "match": {"mime": "image/png"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["blob:*/*"], "resource": "blob", "match": {"mime": "application/json"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["blob:image/*"], "resource": "blob", "match": {"mime": "image/png"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["blob:image/*"], "resource": "blob", "match": {"mime": "application/json"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["blob:*"], "resource": "blob", "match": {"mime": "image/png"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["blob:*"], "resource": "blob", "match": {"mime": "application/json"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["blob:/image"], "resource": "blob", "match": {"mime": "image/png"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["blob:/image"], "resource": "blob", "match": {"mime": "application/json"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "blob", "match": {"mime": "image/png"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "blob", "match": {"mime": "application/json"}, "expected": false},
+
+    {"class": "ScopePermissions", "scopes": ["repo:*"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:*"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "update"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:*"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "delete"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "create"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "update"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["repo:*?action=create"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "delete"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "update"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "delete"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["repo:com.example.foo?action=create"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "create"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "create"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "app.bsky.feed.post", "action": "delete"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "create"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "repo", "match": {"collection": "com.example.foo", "action": "update"}, "expected": false},
+
+    {"class": "ScopePermissions", "scopes": ["rpc:*?lxm=*"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:*?lxm=*"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.getFeed"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=*"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=*"], "resource": "rpc", "match": {"aud": "did:plc:blahbla", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=*"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:*?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:example.com#foo", "lxm": "com.example.method"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["rpc:*?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:example.com#foo", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["rpc:*?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:bar.com#foo", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:*?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:example.com#foo", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["rpc:app.bsky.feed.getFeed?aud=did:web:example.com%23foo"], "resource": "rpc", "match": {"aud": "did:plc:blahbla", "lxm": "app.bsky.feed.getFeed"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.getFeed"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:generic"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.method"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.message.send"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "chat.bsky.conversation.get"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.post"}, "expected": false},
+    {"class": "ScopePermissions", "scopes": ["transition:chat.bsky"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "com.example.foo"}, "expected": false},
+
+    {"class": "ScopePermissions", "method": "assertRpc", "scopes": ["rpc:app.bsky.feed.getFeed?aud=did:web:example.com%23bsky_appview"], "resource": "rpc", "match": {"aud": "did:web:example.com#bsky_appview", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+    {"class": "ScopePermissions", "method": "assertRpc", "scopes": ["rpc:app.bsky.feed.getFeed?aud=did:web:example.com%23bsky_appview"], "resource": "rpc", "match": {"aud": "did:web:example.com", "lxm": "app.bsky.feed.getFeed"}, "expected": false},
+    {"class": "ScopePermissions", "method": "assertRpc", "scopes": ["rpc:app.bsky.feed.getFeed?aud=*"], "resource": "rpc", "match": {"aud": "did:web:example.com#bsky_appview", "lxm": "app.bsky.feed.getFeed"}, "expected": true},
+
+    {"class": "ScopePermissions", "scopes": ["space:com.atmoboards.forum?authority=did:plc:owner&action=read"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["space:com.atmoboards.forum?authority=did:plc:owner&action=read"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "*", "action": "read"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["space:com.atmoboards.forum?authority=*&action=read", "space:com.atmoboards.forum?authority=did:plc:owner&collection=com.atmoboards.thread&action=create"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["space:com.atmoboards.forum?authority=*&action=read", "space:com.atmoboards.forum?authority=did:plc:owner&collection=com.atmoboards.thread&action=create"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "create", "collection": "com.atmoboards.thread"}, "expected": true},
+    {"class": "ScopePermissions", "scopes": ["space:com.atmoboards.forum?authority=*&action=read", "space:com.atmoboards.forum?authority=did:plc:owner&collection=com.atmoboards.thread&action=create"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "delete", "collection": "com.atmoboards.thread"}, "expected": false},
+
+    {"class": "ScopePermissions", "method": "assertSpace", "scopes": ["space:com.atmoboards.forum?authority=did:plc:owner&action=read"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "read"}, "expected": true},
+    {"class": "ScopePermissions", "method": "assertSpace", "scopes": ["atproto"], "resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "read"}, "expected": false},
+    {"class": "ScopePermissions", "method": "assertSpace", "scopes": ["atproto"], "resource": "space", "match": {"spaceType": "*", "authority": "*", "skey": "*", "action": "read"}, "expected": false}
+  ],
+  "needed": [
+    {"resource": "space", "match": {"spaceType": "com.atmoboards.forum", "authority": "did:plc:owner", "skey": "default", "action": "read"}, "scope": "space:com.atmoboards.forum?authority=did:plc:owner&skey=default&action=read"},
+    {"resource": "space", "match": {"spaceType": "*", "authority": "*", "skey": "*", "action": "read"}, "scope": "space:*?authority=*&action=read"}
+  ],
+  "skipped": [
+    {"test": "ScopePermissions > allowsSpace > accepts a space ref string", "reason": "target is SpaceRef.toString() of new SpaceRef('did:plc:owner', 'com.atmoboards.forum', 'default'); the string form and its parser live in @atproto/syntax, which is not in this source tree. The equivalent SpaceRef-object case is recorded in allows."},
+    {"test": "ScopePermissions > allowsSpace > rejects a record uri in place of a space ref", "reason": "checks @atproto/syntax SpaceRef.parse throwing InvalidAtUriError on `${SPACE_URI}/did:plc:alice/com.atmoboards.thread/abc`; SpaceRef string syntax is not defined in this source tree; error-type check"},
+    {"test": "ScopePermissions > assertSpace > throws ScopeMissingError naming the scope needed for a space ref string", "reason": "same as the SpaceRef case (expected scope space:com.atmoboards.forum?authority=did:plc:owner&skey=default&action=read) but with the SpaceRef string target, whose syntax is in @atproto/syntax, not this tree"}
+  ]
+}

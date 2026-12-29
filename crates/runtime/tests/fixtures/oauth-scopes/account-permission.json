@@ -1,0 +1,49 @@
+{
+  "source": "packages/oauth/oauth-scopes/src/scopes/account-permission.test.ts",
+  "commit": "c359beb45a1565b88ccae524c5ba6215e45d2bff",
+  "parse": [
+    {"resource": "account", "input": "account:email?action=read", "valid": true, "fields": {"attr": "email", "action": ["read"]}},
+    {"resource": "account", "input": "account:repo?action=manage", "valid": true, "fields": {"attr": "repo", "action": ["manage"]}},
+    {"resource": "account", "input": "account:status", "valid": true, "fields": {"attr": "status", "action": ["read"]}},
+    {"resource": "account", "input": "account:invalid", "valid": false},
+    {"resource": "account", "input": "account:email?action=invalid", "valid": false},
+    {"resource": "account", "input": "invalid:email", "valid": false},
+    {"resource": "account", "input": "account", "valid": false},
+    {"resource": "account", "input": "", "valid": false},
+    {"resource": "account", "input": "account:", "valid": false},
+    {"resource": "account", "input": "account:email", "valid": true, "canonical": "account:email"},
+    {"resource": "account", "input": "account:email?action=manage", "valid": true, "canonical": "account:email?action=manage"},
+    {"resource": "account", "input": "account:repo", "valid": true, "canonical": "account:repo"},
+    {"resource": "account", "input": "account:repo?action=manage", "valid": true, "canonical": "account:repo?action=manage"},
+    {"resource": "account", "input": "account:status", "valid": true, "canonical": "account:status"},
+    {"resource": "account", "input": "account:status?action=manage", "valid": true, "canonical": "account:status?action=manage"}
+  ],
+  "needed": [
+    {"resource": "account", "match": {"attr": "email", "action": "read"}, "scope": "account:email"},
+    {"resource": "account", "match": {"attr": "repo", "action": "read"}, "scope": "account:repo"},
+    {"resource": "account", "match": {"attr": "status", "action": "read"}, "scope": "account:status"},
+    {"resource": "account", "match": {"attr": "email", "action": "manage"}, "scope": "account:email?action=manage"},
+    {"resource": "account", "match": {"attr": "repo", "action": "manage"}, "scope": "account:repo?action=manage"},
+    {"resource": "account", "match": {"attr": "status", "action": "manage"}, "scope": "account:status?action=manage"}
+  ],
+  "allows": [
+    {"class": "AccountPermission", "scopes": ["account:email?action=read"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:repo?action=manage"], "resource": "account", "match": {"attr": "repo", "action": "manage"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:email?action=read"], "resource": "account", "match": {"attr": "email", "action": "manage"}, "expected": false},
+    {"class": "AccountPermission", "scopes": ["account:email?action=read"], "resource": "account", "match": {"attr": "repo", "action": "read"}, "expected": false},
+    {"class": "AccountPermission", "scopes": ["account:email"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:email"], "resource": "account", "match": {"attr": "email", "action": "manage"}, "expected": false},
+    {"class": "AccountPermission", "scopes": ["account:email?action=read"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:repo?action=manage"], "resource": "account", "match": {"attr": "repo", "action": "manage"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:status?action=read"], "resource": "account", "match": {"attr": "status", "action": "read"}, "expected": true},
+    {"class": "AccountPermission", "scopes": ["account:email?action=manage"], "resource": "account", "match": {"attr": "email", "action": "read"}, "expected": true}
+  ],
+  "format": [
+    {"resource": "account", "fields": {"attr": "email", "action": ["manage"]}, "canonical": "account:email?action=manage"},
+    {"resource": "account", "fields": {"attr": "repo", "action": ["read"]}, "canonical": "account:repo"},
+    {"resource": "account", "fields": {"attr": "email", "action": ["read"]}, "canonical": "account:email"},
+    {"resource": "account", "fields": {"attr": "repo", "action": ["read"]}, "canonical": "account:repo"},
+    {"resource": "account", "fields": {"attr": "status", "action": ["read"]}, "canonical": "account:status"},
+    {"resource": "account", "fields": {"attr": "email", "action": ["manage"]}, "canonical": "account:email?action=manage"}
+  ]
+}
